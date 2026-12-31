@@ -49,10 +49,16 @@ To make somebody staff, set `role` to `admin` on their row in `profiles`, in the
 
 ```bash
 pnpm lint
+pnpm test
 pnpm build
 ```
 
-These run on every push.
+These run on every push. `tests/access.test.ts` runs the real migrations in an in-memory Postgres and then
+acts as a visitor, a client, a therapist and staff, to check who can read and change what. Add a case there
+with every new table or rule.
+
+Vercel builds from the top folder with `vercel.json`, and needs `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY` in its settings.
 
 ## Layout
 
