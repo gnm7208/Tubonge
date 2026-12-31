@@ -27,3 +27,6 @@ package-lock.json
 *.sln
 *.sw?
 .vercel
+
+# Left by the Supabase command line
+supabase/.temp
