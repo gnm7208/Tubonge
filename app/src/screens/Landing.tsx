@@ -6,7 +6,7 @@ import type { Therapist } from "@/data/mock";
 import { fetchApprovedTherapists } from "@/lib/therapists";
 import { TherapistCard } from "@/components/TherapistCard";
 import { useAuth } from "@/lib/auth";
-import { MessageCircleHeart, ShieldCheck, Video, Smartphone, Star, ArrowRight, HeartHandshake } from "lucide-react";
+import { MessageCircleHeart, ShieldCheck, Video, Smartphone, ArrowRight } from "lucide-react";
 
 export function Landing({ go, openProfile }: { go: (v: View) => void; openProfile: (t: Therapist) => void }) {
   const { profile, signOut } = useAuth();
@@ -63,10 +63,6 @@ export function Landing({ go, openProfile }: { go: (v: View) => void; openProfil
               <Button size="lg" variant="outline" onClick={() => go("browse")} className="border-[#141413]/20 font-heading">
                 Browse all therapists
               </Button>
-            </div>
-            <div className="mt-8 flex items-center gap-6 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1.5"><Star className="h-4 w-4 fill-[#d97757] text-[#d97757]" /> 4.9 average rating</span>
-              <span className="flex items-center gap-1.5"><HeartHandshake className="h-4 w-4 text-[#788c5d]" /> 2,400+ sessions held</span>
             </div>
           </div>
 
