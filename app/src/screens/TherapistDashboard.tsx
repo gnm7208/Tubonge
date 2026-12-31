@@ -31,7 +31,7 @@ function GroupSessionManager({ therapistId, joinGroup }: { therapistId: string; 
     setLoading(true);
     const { data } = await supabase
       .from("group_sessions")
-      .select("*, group_session_attendees(count)")
+      .select("id, therapist_id, title, description, starts_at, ends_at, capacity, status, created_at, group_session_attendees(count)")
       .eq("therapist_id", therapistId)
       .neq("status", "cancelled")
       .order("starts_at", { ascending: true });

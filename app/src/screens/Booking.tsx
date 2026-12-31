@@ -21,9 +21,9 @@ const METHODS: { id: Method; label: string; icon: any; hint: string; color: stri
 export function BookingScreen({ therapist: t, slot, setSlot, back }: {
   therapist: Therapist; slot: Slot | null; setSlot: (s: Slot) => void; onPaid: () => void; back: () => void;
 }) {
-  const { profile } = useAuth();
+  const { profile, user } = useAuth();
   const [method, setMethod] = useState<Method>("mpesa");
-  const [phone, setPhone] = useState(profile?.phone ?? "");
+  const [phone, setPhone] = useState<string>(user?.user_metadata.phone ?? "");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

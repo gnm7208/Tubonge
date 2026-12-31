@@ -84,7 +84,6 @@ export function Groups({ go, joinGroup }: { go: (v: View) => void; joinGroup: (t
         ) : (
           groups.map((g) => {
             const name = g.therapists?.profiles?.full_name ?? "Therapist";
-            const spotsLeft = g.capacity - g.group_session_attendees.length;
             const attending = profile ? g.group_session_attendees.some((a) => a.client_id === profile.id) : false;
             const joinable = canJoinSession(g.starts_at, g.ends_at);
             return (
@@ -98,7 +97,7 @@ export function Groups({ go, joinGroup }: { go: (v: View) => void; joinGroup: (t
                       <Calendar className="h-4 w-4 text-[#788c5d]" /> {slotLabel(g.starts_at)}
                     </p>
                     <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <Users className="h-3.5 w-3.5" /> {spotsLeft > 0 ? `${spotsLeft} spot${spotsLeft === 1 ? "" : "s"} left` : "Full"}
+                      <Users className="h-3.5 w-3.5" /> Up to {g.capacity} people
                     </p>
                   </div>
                   {attending ? (
@@ -113,11 +112,11 @@ export function Groups({ go, joinGroup }: { go: (v: View) => void; joinGroup: (t
                     )
                   ) : (
                     <Button
-                      disabled={spotsLeft <= 0 || joiningId === g.id}
+                      disabled={joiningId === g.id}
                       onClick={() => rsvp(g)}
                       className="bg-[#d97757] font-heading text-white hover:bg-[#c9663f]"
                     >
-                      {joiningId === g.id ? "Joining…" : spotsLeft <= 0 ? "Full" : profile ? "RSVP" : "Log in to RSVP"}
+                      {joiningId === g.id ? "Joining…" : profile ? "RSVP" : "Log in to RSVP"}
                     </Button>
                   )}
                 </div>

@@ -58,7 +58,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     supabase
       .from("profiles")
-      .select("*")
+      // Phone and email are not readable here: this table also holds the public names of therapists.
+      .select("id, role, full_name, avatar_url, is_youth, created_at, updated_at")
       .eq("id", session.user.id)
       .maybeSingle()
       .then(({ data }) => {

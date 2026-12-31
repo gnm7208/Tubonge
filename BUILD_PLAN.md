@@ -3,6 +3,10 @@
 > A BetterHelp-style platform connecting licensed Kenyan therapists with clients online.
 > Payments via **one aggregator (Pesapal): M-Pesa + debit card + bank transfer**. Sessions delivered over video/chat.
 >
+> **Status:** phases 0 to 6 are built, along with check-ins, worksheets, group sessions, intro calls and youth
+> pricing. The app is a Vite app on Supabase Edge Functions, not Next.js as section 3 first suggested, and
+> sits in `app/`. See `README.md` for how it works now.
+>
 > **This document is written to be handed to Claude in VS Code (Claude Code) as the source of truth.** Build phase by phase, top to bottom. Do not skip the compliance and security notes.
 
 ---

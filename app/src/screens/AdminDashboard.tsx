@@ -7,8 +7,10 @@ import { Separator } from "@/components/ui/separator";
 import { ShieldCheck, Inbox, CheckCircle2, XCircle, FileText, Banknote } from "lucide-react";
 
 type PendingTherapist = TherapistRow & {
-  profiles: { full_name: string; email: string | null; phone: string | null } | null;
+  profiles: { full_name: string } | null;
 };
+
+type Contact = { profile_id: string; email: string | null; phone: string | null };
 
 type PendingPayout = PayoutRow & {
   therapists: { profiles: { full_name: string } | null } | null;
@@ -74,21 +76,28 @@ function PayoutQueue() {
   );
 }
 
+const contactLine = (c?: Contact) => (c ? [c.email, c.phone].filter(Boolean).join(" · ") : "No contact details");
+
 export function AdminDashboard() {
   const { profile } = useAuth();
   const [items, setItems] = useState<PendingTherapist[]>([]);
+  const [contacts, setContacts] = useState<Contact[]>([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const load = async () => {
     setLoading(true);
-    const { data, error } = await supabase
-      .from("therapists")
-      .select("*, profiles(full_name, email, phone)")
-      .eq("verification_status", "pending")
-      .order("created_at", { ascending: true });
+    const [{ data, error }, { data: contactRows }] = await Promise.all([
+      supabase
+        .from("therapists")
+        .select("*, profiles(full_name)")
+        .eq("verification_status", "pending")
+        .order("created_at", { ascending: true }),
+      supabase.rpc("admin_therapist_contacts"),
+    ]);
     if (error) setError(error.message);
+    setContacts((contactRows as Contact[]) ?? []);
     setItems((data as unknown as PendingTherapist[]) ?? []);
     setLoading(false);
   };
@@ -145,7 +154,7 @@ export function AdminDashboard() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="font-heading font-semibold">{t.profiles?.full_name ?? "Unknown"}</p>
-                  <p className="text-sm text-muted-foreground">{t.profiles?.email} · {t.profiles?.phone}</p>
+                  <p className="text-sm text-muted-foreground">{contactLine(contacts.find((c) => c.profile_id === t.profile_id))}</p>
                 </div>
                 <span className="rounded-full bg-[#e8e6dc] px-3 py-1 font-heading text-xs">Pending review</span>
               </div>

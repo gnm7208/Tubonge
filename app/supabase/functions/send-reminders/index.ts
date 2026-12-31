@@ -1,7 +1,8 @@
 // Deployed via the Supabase Dashboard (Edge Functions -> Deploy a new function -> paste this file).
 // IMPORTANT: turn "Enforce JWT Verification" OFF -- this is called by pg_cron (via pg_net), which
 // has no Supabase user session. Instead it's protected by a shared secret header, `x-cron-secret`,
-// set to match the value hardcoded into 0010_session_reminders.sql's cron.schedule() call.
+// set to match the value given to cron.schedule() in 0010_session_reminders.sql. Without it, every
+// call is refused.
 //
 // Secrets: CRON_SECRET (must match the migration), RESEND_API_KEY, SITE_URL.
 // SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are auto-injected by Supabase.
@@ -28,7 +29,7 @@ async function sendEmail(to: string | null | undefined, subject: string, html: s
 }
 
 Deno.serve(async (req) => {
-  if (CRON_SECRET && req.headers.get("x-cron-secret") !== CRON_SECRET) {
+  if (!CRON_SECRET || req.headers.get("x-cron-secret") !== CRON_SECRET) {
     return new Response("Unauthorized", { status: 401 });
   }
 
