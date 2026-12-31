@@ -40,7 +40,7 @@ export function Browse({ go, openProfile, startBooking }: { go: (v: View) => voi
   return (
     <div className="mx-auto max-w-6xl px-5 py-10">
       <h1 className="font-heading text-3xl font-semibold tracking-tight">Find your therapist</h1>
-      <p className="mt-1 text-muted-foreground">{therapists.length} licensed professionals available online.</p>
+      <p className="mt-1 text-muted-foreground">{therapists.length} therapists to choose from.</p>
 
       <button
         onClick={() => go("match-quiz")}

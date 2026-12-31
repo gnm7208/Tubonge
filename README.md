@@ -60,9 +60,10 @@ with every new table or rule.
 Vercel builds from the top folder with `vercel.json`, which asks for pnpm 12 because its own is older. It needs `VITE_SUPABASE_URL` and
 `VITE_SUPABASE_ANON_KEY` in its settings.
 
-**The site is not public yet.** `git.deploymentEnabled` in `vercel.json` stops pushes to `main` from publishing. Before
-removing it: replace the sample therapists, and check that every staff account uses a private
-mail address.
+**The public site is a test version**: https://app-seven-omega-76.vercel.app. Every push to `main` publishes it. A notice on
+each page says that the therapists are samples, and search engines are asked not to list it. Before a real launch: replace
+the sample therapists, check that every staff account uses a private mail address, then remove `TestNotice` and the `robots`
+tag in `app/index.html`.
 
 ## Layout
 

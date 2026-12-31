@@ -17,6 +17,7 @@ import { MatchQuiz, type QuizAnswers } from "@/screens/MatchQuiz";
 import { MatchResults } from "@/screens/MatchResults";
 import { CheckIn } from "@/screens/CheckIn";
 import { Groups } from "@/screens/Groups";
+import { TestNotice } from "@/components/TestNotice";
 import { Header } from "@/components/Header";
 import type { Therapist, Slot } from "@/data/mock";
 
@@ -52,6 +53,7 @@ function AppShell() {
 
   return (
     <div className="min-h-screen bg-background text-foreground font-body">
+      <TestNotice />
       {showHeader && <Header view={view} go={go} />}
 
       {view === "landing" && <Landing go={go} openProfile={openProfile} />}
