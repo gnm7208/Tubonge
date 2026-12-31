@@ -57,7 +57,7 @@ These run on every push. `tests/access.test.ts` runs the real migrations in an i
 acts as a visitor, a client, a therapist and staff, to check who can read and change what. Add a case there
 with every new table or rule.
 
-Vercel builds from the top folder with `vercel.json`, and needs `VITE_SUPABASE_URL` and
+Vercel builds from the top folder with `vercel.json`, which asks for pnpm 12 because its own is older. It needs `VITE_SUPABASE_URL` and
 `VITE_SUPABASE_ANON_KEY` in its settings.
 
 ## Layout
